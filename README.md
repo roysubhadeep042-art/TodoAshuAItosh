@@ -1,25 +1,29 @@
-# TaskFlow • Personal Smart To-Do Web App
+# TaskFlow (`TodoAshuAItosh`) • Spatial Task Engine
 
-A clean, minimalist personal to-do application with natural language parsing, automatic deadline & priority ranking, and automated nightly rollovers with morning plan generation.
+Natural-language task manager for **শুভদীপ রায় (Subhadeep Roy)** with automatic 10:00 PM nightly rollover, Morning Plan generation, and a React Three Fiber 3D spatial viewing engine.
 
-## Features
-- **Plain English Task Input**: Add tasks naturally (e.g. `call CA Friday 4pm, high` or `doctor appointment tomorrow 10am urgent`).
-- **Auto-Parsing**: Automatically detects due date, specific time, and priority level (High, Medium, Low), stripping them cleanly from the task title using client-side bundled `chrono-node`.
-- **Smart Sorting**: Prioritizes overdue tasks first, then tasks due today by time and priority, followed by upcoming deadlines, with completed tasks at the bottom.
-- **Nightly 10:00 PM Rollover**: Every night at 10 PM, unfinished tasks due today or earlier automatically roll over to tomorrow.
-- **Prioritised Morning Plan**: Automatically generates a structured morning briefing with time blocks (09:00 AM High-Focus, Midday Execution, Afternoon Wrap-up).
-- **Interactive Rollover Simulation**: Includes a `⚡ Run 10 PM Rollover` button to test and trigger the rollover and morning plan at any time.
-- **Client-Side Local Storage**: All tasks, morning plans, and rollover history are stored in browser `localStorage` with hydration-safe defaults. Zero serverless database errors on Vercel.
-- **Minimal, Mobile-Friendly UI**: Clean design, responsive layout, dark/light mode toggle, and micro-interactions.
+## Architecture & Modes
 
-## Deployment on Vercel
-This repository is configured for static hosting on Vercel (`vercel.json` included). Since all storage and logic run client-side in the browser, deployment has zero serverless function invocations and zero database dependencies.
+The bottom floating glassmorphic `ViewModeSwitcher` provides 4 viewing modes, defaulting to the fast **2D Task Board (`TASKS`)**:
 
-## Local Running
+1. **`TASKS` (Default — 1st Tab):** High-speed 2D natural-language task input powered by `chrono-node` + live parsed preview chips, smart priority/deadline sorting, filter tabs, and `pb-28` clearance above the floating switcher.
+2. **`ORBIT` (2nd Tab — Spatial Priority Ring):** Live tasks orbit a central chronometer core as obsidian/chrome monoliths grouped into *Rolled / Urgent* (`#FF5500`), *Today* (`#00E5FF`), *Upcoming*, and *Completed* rings.
+3. **`ROLLOVER 3D` (3rd Tab — Exploded Nightly Rollover Pipeline):** 3-tier procedural architecture stack (*Tier 1: NLP Parser*, *Tier 2: Live Task & Streak Engine*, *Tier 3: Midnight Auto-Rollover Daemon*) with animated data splines and clickable tier telemetry cards.
+4. **`BLUEPRINT` (4th Tab — Tactical Wireframe Inspector):** `#00E5FF` / `#FF5500` schematic wireframe view with constrained `OrbitControls` and live FPS, draw-call, triangle, and DPR telemetry.
+
+## Development
 
 ```bash
-cd "C:\Users\Lenovo\.gemini\antigravity\scratch\todo-app"
-node server.js
+npm install
+npm run dev
 ```
 
-Open your browser at: [http://localhost:3000](http://localhost:3000)
+## Verification & Deployment
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
+
+Configured for automatic zero-config static deployment on Vercel (`dist/`).

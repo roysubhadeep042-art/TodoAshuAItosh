@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Geist', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #040202;
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.void-canvas-bg {
+  background-color: #040202;
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(0, 229, 255, 0.06), transparent 36%),
+    radial-gradient(circle at 88% 82%, rgba(255, 85, 0, 0.065), transparent 40%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 22%);
+}
+
+.obsidian-card {
+  background: linear-gradient(145deg, rgba(20, 18, 22, 0.94) 0%, rgba(10, 9, 12, 0.97) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 34px -18px rgba(0, 0, 0, 0.9);
+}
+
+.obsidian-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.obsidian-glass {
+  background: rgba(11, 9, 13, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -15px rgba(0, 0, 0, 0.95);
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040202;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.35);
+}
